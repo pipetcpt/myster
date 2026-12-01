@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MYSTER: Multidisciplinary Young Scientists Talk Exposure-Response</title>
+  <meta name="description" content="PK-PD를 연구하는 젊은 과학자들의 정기 집담회 MYSTER. 정기 모임 일정, 기관별 세미나 소식, 지난 모임 기록.">
+  <meta name="theme-color" content="#4074B4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MYSTER">
+  <meta property="og:description" content="PK-PD를 연구하는 젊은 과학자들의 정기 집담회. 정기 모임 일정과 기관별 세미나 소식.">
+  <meta property="og:url" content="https://pipetcpt.github.io/myster/">
+  <meta property="og:image" content="https://pipetcpt.github.io/myster/assets/myster-banner-2023-11.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234074B4'/%3E%3Ccircle cx='60' cy='40' r='34' fill='%23FFC000'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wdth,wght@75..100,400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-disk" aria-hidden="true"></div>
+
+  <nav class="nav wrap" aria-label="페이지 내 이동">
+    <ul>
+      <li><a href="#meetings">정기 모임</a></li>
+      <li><a href="#seminars">세미나</a></li>
+      <li><a href="#archive">지난 모임</a></li>
+      <li><a href="#join">함께하기</a></li>
+    </ul>
+    <a class="nav-gh" href="https://github.com/pipetcpt/myster">GitHub</a>
+  </nav>
+
+  <div class="hero-body wrap">
+    <div class="hero-text">
+      <p class="expansion" lang="en"><b>M</b>ultidisciplinary <b>Y</b>oung <b>S</b>cientists<br><b>T</b>alk <b>E</b>xposure-<b>R</b>esponse</p>
+
+      <!-- 배너의 흰 줄을 농도-시간 곡선으로: 선은 모델 예측, 점은 관측값 -->
+      <svg class="pk" viewBox="-8 0 656 136" role="img" aria-label="경구 투여 후 혈중 농도-시간 곡선과 관측값">
+        <line class="pk-base" x1="0" y1="128" x2="640" y2="128"/>
+        <path class="pk-line" pathLength="1" d="M0.0 128.0L5.3 105.1L10.7 86.2L16.0 70.6L21.3 57.8L26.7 47.4L32.0 39.1L37.3 32.4L42.7 27.2L48.0 23.2L53.3 20.3L58.7 18.3L64.0 16.9L69.3 16.2L74.7 16.0L80.0 16.2L85.3 16.8L90.7 17.7L96.0 18.8L101.3 20.1L106.7 21.6L112.0 23.1L117.3 24.8L122.7 26.6L128.0 28.4L133.3 30.3L138.7 32.2L144.0 34.1L149.3 36.0L154.7 38.0L160.0 39.9L165.3 41.8L170.7 43.7L176.0 45.5L181.3 47.4L186.7 49.2L192.0 51.0L197.3 52.7L202.7 54.4L208.0 56.1L213.3 57.8L218.7 59.4L224.0 61.0L229.3 62.6L234.7 64.1L240.0 65.6L245.3 67.1L250.7 68.5L256.0 69.9L261.3 71.3L266.7 72.6L272.0 73.9L277.3 75.2L282.7 76.4L288.0 77.6L293.3 78.8L298.7 80.0L304.0 81.1L309.3 82.2L314.7 83.3L320.0 84.4L325.3 85.4L330.7 86.4L336.0 87.4L341.3 88.4L346.7 89.3L352.0 90.2L357.3 91.1L362.7 92.0L368.0 92.8L373.3 93.7L378.7 94.5L384.0 95.3L389.3 96.1L394.7 96.8L400.0 97.6L405.3 98.3L410.7 99.0L416.0 99.7L421.3 100.3L426.7 101.0L432.0 101.6L437.3 102.3L442.7 102.9L448.0 103.5L453.3 104.1L458.7 104.6L464.0 105.2L469.3 105.7L474.7 106.2L480.0 106.8L485.3 107.3L490.7 107.8L496.0 108.2L501.3 108.7L506.7 109.2L512.0 109.6L517.3 110.0L522.7 110.5L528.0 110.9L533.3 111.3L538.7 111.7L544.0 112.1L549.3 112.5L554.7 112.8L560.0 113.2L565.3 113.5L570.7 113.9L576.0 114.2L581.3 114.5L586.7 114.9L592.0 115.2L597.3 115.5L602.7 115.8L608.0 116.1L613.3 116.3L618.7 116.6L624.0 116.9L629.3 117.2L634.7 117.4L640.0 117.7"/>
+        <g class="pk-obs">
+          <circle cx="13.3" cy="83.0" r="4" style="--d:.50s"/>
+          <circle cx="26.7" cy="41.4" r="4" style="--d:.56s"/>
+          <circle cx="53.3" cy="24.3" r="4" style="--d:.66s"/>
+          <circle cx="80.0" cy="13.2" r="4" style="--d:.73s"/>
+          <circle cx="106.7" cy="27.6" r="4" style="--d:.79s"/>
+          <circle cx="160.0" cy="34.9" r="4" style="--d:.93s"/>
+          <circle cx="213.3" cy="60.8" r="4" style="--d:1.07s"/>
+          <circle cx="320.0" cy="80.4" r="4" style="--d:1.35s"/>
+          <circle cx="640.0" cy="120.7" r="4" style="--d:2.15s"/>
+        </g>
+      </svg>
+
+      <h1 class="wordmark">MYSTER</h1>
+      <p class="lede">PK-PD를 연구하는 젊은 과학자들이 기관의 경계 없이 모여 서로의 연구를 이야기하는 정기 집담회입니다.</p>
+    </div>
+
+    <aside class="next" id="next" aria-live="polite"></aside>
+  </div>
+
+  <!-- 다가오는 기관 세미나: assets/data.js 의 seminars 에서 예정된 것만 최대 2건 -->
+  <div class="hero-sem" id="hero-seminars"></div>
+</header>
+
+<main>
+
+  <section class="section" id="meetings" aria-labelledby="meetings-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="meetings-title">정기 모임</h2>
+          <p class="head-note head-note--under">1년에 두 번, 오후 4시에 모입니다. 날짜는 외우기 쉽게 174목으로 정했습니다.</p>
+        </div>
+        <div class="rule" aria-hidden="true">
+          <b>1</b><b>7</b><b>4</b><b>목</b>
+          <span>1월</span><span>7월</span><span>넷째 주</span><span>목요일</span>
+        </div>
+        <p class="sr-only">174목: 1월과 7월, 넷째 주 목요일</p>
+      </div>
+
+      <div class="meets" id="meet-list"></div>
+
+      <div class="crew">
+        <dl class="crew-list" id="organizers"></dl>
+        <p class="crew-quote">교수님들 일정이 어려우면 학생들 위주로 모입니다. 모임의 주인은 젊은 과학자들입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="seminars" aria-labelledby="seminars-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="seminars-title">기관별 세미나 소식</h2>
+        <p class="head-note">각 기관에서 좋은 연자를 모실 때 이곳에 함께 알립니다. 다른 기관의 세미나도 찾아가 들어 보세요.</p>
+      </div>
+
+      <div id="seminar-list"></div>
+
+      <p class="seminar-add">
+        <a class="btn btn--blue" href="https://github.com/pipetcpt/myster/edit/master/assets/data.js">세미나 소식 올리기</a>
+        <span>GitHub에서 <code>assets/data.js</code>의 <code>seminars</code>에 한 줄을 추가하거나, 소속 기관 연락 담당에게 알려 주세요.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="archive" aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="archive-title">지난 모임</h2>
+        <p class="head-note" id="archive-summary"></p>
+      </div>
+
+      <figure class="timeline" aria-label="2020년부터 2027년까지 모임 시점">
+        <div class="tl-track" id="timeline"></div>
+      </figure>
+
+      <ol class="archive" id="archive-list" reversed></ol>
+    </div>
+  </section>
+
+  <section class="section section--blue" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="join-title">함께하기</h2>
+        <p class="head-note">누구에게나 열려 있는 모임입니다. 현재 <span id="institutions"></span> 등에서 함께하고 있습니다.</p>
+      </div>
+
+      <div class="ways">
+        <div class="way">
+          <h3>처음 오셨나요</h3>
+          <p>GitHub에 가입 인사를 남겨 주시면 다음 모임 소식을 함께 받아 보실 수 있습니다.</p>
+          <a class="btn btn--sun" href="https://github.com/pipetcpt/myster/issues/1">가입 인사 남기기</a>
+        </div>
+        <div class="way">
+          <h3>발표하고 싶은 주제가 있다면</h3>
+          <p>정기 모임 발표나 기관 세미나 소식은 연락 총무에게 보내 주세요. 학생 발표를 특히 환영합니다.</p>
+          <a class="btn btn--sun" id="propose-link" href="#join">프로그램 제안하기</a>
+        </div>
+        <div class="way">
+          <h3>이 웹사이트를 함께 만들어요</h3>
+          <p>소스가 공개되어 있습니다. 고칠 점이 보이면 Pull Request를 보내 주세요. 기여하신 분은 공동 작업자로 모십니다.</p>
+          <a class="btn btn--sun" href="https://github.com/pipetcpt/myster">소스 보기</a>
+        </div>
+      </div>
+
+      <div class="liaisons">
+        <h3>기관별 연락 담당</h3>
+        <p>각 기관마다 학생 한 명이 연락과 교류를 맡습니다. 아직 담당이 없는 기관은 자원해 주세요.</p>
+        <ul id="liaison-list"></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span class="foot-mark">MYSTER</span> Multidisciplinary Young Scientists Talk Exposure-Response, 2020년부터</p>
+    <p><a href="https://github.com/pipetcpt/myster">github.com/pipetcpt/myster</a></p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">일정과 기록을 보려면 JavaScript를 켜 주세요. 원본 데이터는 <a href="https://github.com/pipetcpt/myster/blob/master/assets/data.js">GitHub</a>에 있습니다.</p></noscript>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
