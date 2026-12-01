@@ -375,7 +375,7 @@ h3 { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .meet .no { display: block; margin-bottom: 10px; font-size: 22px; }
-.meet-date { display: block; margin-bottom: 12px; font-size: clamp(72px, 8vw, 104px); }
+.meet-date { display: block; margin-bottom: 12px; color: var(--c, var(--ink)); font-size: calc(56px + 48px * var(--w, 1)); }
 .meet-date, .sem-date { font-family: var(--display); font-weight: 700; font-stretch: 75%; font-variation-settings: "wdth" 75; line-height: .9; letter-spacing: -.015em; }
 .meet-dday { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 15px; font-weight: 800; }
 .is-next .meet-dday::before {
@@ -386,7 +386,42 @@ h3 { margin: 0; }
   background: var(--sun);
   box-shadow: 0 0 0 2px var(--ink);
 }
-.meet-venue { margin-bottom: 6px; font-size: 21px; font-weight: 800; line-height: 1.4; }
+.meet-venue { margin-bottom: 6px; color: var(--c, var(--ink)); font-size: 21px; font-weight: 800; line-height: 1.4; }
+
+/* 멀리 있는 모임: 연도별로 작게, 멀어질수록 작고 흐리게 (--w, --c 는 main.js 가 계산) */
+.later {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px var(--col-gap);
+  padding-block: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.later h3 { margin-bottom: 6px; font-size: 17px; font-weight: 800; }
+.later-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 24px var(--col-gap); }
+.later-y {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--slate);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.later-year ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.later-date {
+  display: block;
+  color: var(--c);
+  font-family: var(--display);
+  font-size: calc(22px + 42px * var(--w));
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  line-height: .95;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.later-date .wd { font-size: 14px; vertical-align: .2em; }
+.later-meta { display: block; margin-top: 4px; color: var(--slate); font-size: 13px; }
 .meet-where .muted + .muted { margin-top: 2px; }
 .meet-prog h3 { margin-bottom: 14px; color: var(--slate); font-size: 15px; font-weight: 700; }
 
@@ -647,6 +682,9 @@ code {
   .hs-list, .hs-empty { grid-column: 1 / -1; grid-row: 2; grid-template-columns: minmax(0, 1fr); padding-left: 0; border-left: 0; }
   .hs-more { grid-column: 2; grid-row: 1; }
   .meet { gap: 20px; padding-block: 32px; }
+  .meet-date { font-size: calc(44px + 32px * var(--w, 1)); }
+  .later { grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
+  .later-years { gap: 20px 16px; }
   .sem { gap: 8px; padding-block: 28px; }
   .arc { gap: 16px; }
   .ways { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 48px; }

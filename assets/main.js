@@ -70,6 +70,20 @@
   var semNext = seminars.filter(function (s) { return daysUntil(s.date) >= 0; });
   var semDone = seminars.filter(function (s) { return daysUntil(s.date) < 0; }).reverse();
 
+  /* 멀어질수록 덜 강조: 다음 모임을 1로 두고 PK 곡선의 소실기처럼 지수적으로 줄입니다 */
+  var TAU = 450; // 일. 클수록 천천히 흐려집니다.
+  var INK = [0x17, 0x24, 0x3a], FADE = [0x7d, 0x8a, 0xa0];
+  function weight(m) {
+    if (!upcoming.length) return 1;
+    var d = daysUntil(m.date) - daysUntil(upcoming[0].date);
+    return Math.exp(-Math.max(0, d) / TAU);
+  }
+  function fadeStyle(m) {
+    var w = weight(m);
+    var c = INK.map(function (v, i) { return Math.round(FADE[i] + (v - FADE[i]) * w); });
+    return "--w:" + w.toFixed(3) + ";--c:rgb(" + c.join(",") + ")";
+  }
+
   /* 히어로: 다음 모임 --------------------------------------- */
   (function renderNext() {
     var el = $("next");
@@ -126,7 +140,10 @@
       el.innerHTML = '<p class="empty">예정된 모임이 없습니다. 다음 일정이 정해지면 이곳에 올립니다.</p>';
       return;
     }
-    el.innerHTML = upcoming.map(function (m, i) {
+    var FULL = 2;
+    var full = upcoming.slice(0, FULL), later = upcoming.slice(FULL);
+
+    el.innerHTML = full.map(function (m, i) {
       var prog = m.program && m.program.length
         ? "<h3>프로그램 (안)</h3><ul class=\"talks\">" + m.program.map(function (p) {
             return "<li><span class=\"t\">" + esc(p.title) + "</span><span class=\"s\">" + person(p) +
@@ -139,7 +156,7 @@
       if (m.host) where += '<p class="muted">장소 제공: ' + esc(m.host) + "</p>";
 
       return (
-        '<article class="meet' + (i === 0 ? " is-next" : "") + '">' +
+        '<article class="meet' + (i === 0 ? " is-next" : "") + '" style="' + fadeStyle(m) + '">' +
           '<div class="meet-when">' +
             '<span class="no">' + pad(m.no) + "</span>" +
             '<time class="meet-date" datetime="' + iso(m.date, m.time) + '">' + short(m.date) +
@@ -151,8 +168,38 @@
           '<div class="meet-prog">' + prog + "</div>" +
         "</article>"
       );
-    }).join("");
+    }).join("") + renderLater(later);
   })();
+
+  function renderLater(list) {
+    if (!list.length) return "";
+    var years = [], byYear = {};
+    list.forEach(function (m) {
+      var y = parse(m.date).getFullYear();
+      if (!byYear[y]) { byYear[y] = []; years.push(y); }
+      byYear[y].push(m);
+    });
+    return (
+      '<div class="later">' +
+        "<div>" +
+          "<h3>" + years[years.length - 1] + "년까지 미리 잡아 둔 날짜</h3>" +
+          '<p class="muted">장소와 프로그램은 날짜가 가까워지면 정합니다.</p>' +
+        "</div>" +
+        '<div class="later-years">' + years.map(function (y) {
+          return '<div class="later-year"><p class="later-y">' + y + "</p><ul>" +
+            byYear[y].map(function (m) {
+              return '<li style="' + fadeStyle(m) + '">' +
+                '<time class="later-date" datetime="' + iso(m.date, m.time) + '">' + short(m.date) +
+                  '<span class="wd">' + weekday(m.date) + "</span></time>" +
+                '<span class="later-meta">' + m.no + "차" +
+                  (m.time && m.time !== "16:00" ? ", " + clock(m.time) : "") +
+                  (m.venue ? ", " + esc(m.venue) : "") + "</span>" +
+              "</li>";
+            }).join("") + "</ul></div>";
+        }).join("") + "</div>" +
+      "</div>"
+    );
+  }
 
   (function renderOrganizers() {
     $("organizers").innerHTML = (D.organizers || []).map(function (o) {
@@ -261,7 +308,8 @@
     html += '<span class="tl-today" style="left:' + x(today) + '%"><span>오늘</span></span>';
     html += meetings.map(function (m) {
       var isPast = daysUntil(m.date) < 0;
-      return '<a class="tl-dot' + (isPast ? "" : " is-future") + '" style="left:' + x(parse(m.date)) + '%" ' +
+      var fade = isPast ? "" : ";opacity:" + (0.3 + 0.7 * weight(m)).toFixed(2);
+      return '<a class="tl-dot' + (isPast ? "" : " is-future") + '" style="left:' + x(parse(m.date)) + "%" + fade + '" ' +
         'href="' + (isPast ? "#m-" + m.no : "#meetings") + '" ' +
         'aria-label="' + m.no + "차 모임, " + long(m.date) + '">' +
         '<span class="tl-no">' + m.no + "</span></a>";

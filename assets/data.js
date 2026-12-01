@@ -143,12 +143,14 @@ window.MYSTER = {
         { speaker: "서아란", affiliation: "서울대", title: "Cluster-Gauss Newton Method를 활용한 항체 단백질 modeling", tentative: true },
       ],
     },
-    {
-      no: 10,
-      date: "2027-07-29",
-      time: "16:00",
-      venue: "",
-    },
+    /* 174목: 1월·7월 넷째 주 목요일 오후 4시. 장소와 프로그램은 가까워지면 채웁니다. */
+    { no: 10, date: "2027-07-22", time: "16:00", venue: "" },
+    { no: 11, date: "2028-01-27", time: "16:00", venue: "" },
+    { no: 12, date: "2028-07-27", time: "16:00", venue: "" },
+    { no: 13, date: "2029-01-25", time: "16:00", venue: "" },
+    { no: 14, date: "2029-07-26", time: "16:00", venue: "" },
+    { no: 15, date: "2030-01-24", time: "16:00", venue: "" },
+    { no: 16, date: "2030-07-25", time: "16:00", venue: "" },
   ],
 
   /* 기관별 세미나·특강 ---------------------------------------
