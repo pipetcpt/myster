@@ -45,6 +45,8 @@ GitHub 웹에서 바로 고칠 수도 있습니다: [data.js 편집하기](https
 | `assets/main.js` | data.js를 읽어 화면을 그리는 스크립트 |
 | `assets/style.css` | 디자인 (파랑 `#4074B4`, 노랑 `#FFC000`) |
 | `.nojekyll` | GitHub Pages가 Jekyll 없이 HTML을 그대로 배포하도록 함 |
+| `favicon.ico`, `assets/icons/`, `manifest.webmanifest` | 파비콘과 홈 화면 아이콘 (원본은 `assets/icons/icon.svg`) |
+| `assets/og-image.png` | 카카오톡 등에서 링크를 공유할 때 보이는 미리보기 이미지 |
 
 ## 로컬에서 미리 보기
 
