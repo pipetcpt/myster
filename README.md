@@ -18,7 +18,8 @@ PK-PD를 연구하는 젊은 과학자들의 학문적 교류와 연구 활성�
   {
     date: "2027-03-12",          // YYYY-MM-DD
     time: "16:00",               // 24시간제
-    speaker: "홍길동 박사",
+    speaker: "홍길동",
+    honorific: "박사님",        // 생략하면 선생님 (교수님은 honorifics 에 등록)
     affiliation: "소속",
     host: "주최 기관/연구실",
     title: "",                   // 모르면 비워 두기

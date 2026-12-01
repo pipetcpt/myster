@@ -58,8 +58,12 @@
   function $(id) {
     return document.getElementById(id);
   }
+  /* 호칭: 항목의 honorific > data.js 의 honorifics > 기본 '선생님' */
+  function honor(name, h) {
+    return name + " " + (h || (D.honorifics || {})[name] || "선생님");
+  }
   function person(x) {
-    return esc(x.speaker) + (x.affiliation ? '<span class="aff">' + esc(x.affiliation) + "</span>" : "");
+    return esc(honor(x.speaker, x.honorific)) + (x.affiliation ? '<span class="aff">' + esc(x.affiliation) + "</span>" : "");
   }
 
   var meetings = (D.meetings || []).slice().sort(byDate);
@@ -115,7 +119,7 @@
               '<time class="hs-date" datetime="' + iso(s.date, s.time) + '">' + short(s.date) +
                 '<span class="wd">' + weekday(s.date) + "</span></time>" +
               "<div>" +
-                '<p class="hs-speaker">' + esc(s.speaker) +
+                '<p class="hs-speaker">' + esc(honor(s.speaker, s.honorific)) +
                   (s.affiliation ? "<span>" + esc(s.affiliation) + "</span>" : "") + "</p>" +
                 (s.title ? '<p class="hs-title">' + esc(s.title) + "</p>" : "") +
                 '<p class="hs-meta"><span class="hs-dday">' + untilText(daysUntil(s.date)) + "</span>" +
@@ -203,7 +207,7 @@
 
   (function renderOrganizers() {
     $("organizers").innerHTML = (D.organizers || []).map(function (o) {
-      return "<div><dt>" + esc(o.role) + "</dt><dd>" + esc(o.name) + " 교수</dd></div>";
+      return "<div><dt>" + esc(o.role) + "</dt><dd>" + esc(honor(o.name, o.honorific)) + "</dd></div>";
     }).join("");
   })();
 
@@ -223,7 +227,7 @@
             (isPast ? "" : '<p class="sem-dday">' + untilText(n) + "</p>") +
           "</div>" +
           '<div class="sem-who">' +
-            '<p class="sem-speaker">' + esc(s.speaker) + "</p>" +
+            '<p class="sem-speaker">' + esc(honor(s.speaker, s.honorific)) + "</p>" +
             (s.affiliation ? '<p class="muted">' + esc(s.affiliation) + "</p>" : "") +
           "</div>" +
           '<div class="sem-what">' +
@@ -326,7 +330,7 @@
     if (c && c.email) {
       link.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("[MYSTER] 프로그램 제안");
       link.insertAdjacentHTML("afterend",
-        '<p class="way-contact">연락 총무 ' + esc(c.name) + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p>");
+        '<p class="way-contact">연락 총무 ' + esc(honor(c.name, c.honorific)) + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p>");
     }
 
     var rows = (D.liaisons || []).map(function (l) {
@@ -334,7 +338,7 @@
         return '<li class="is-open"><span class="li-org">' + esc(l.org) + '</span><span class="li-name">선정 중</span><span class="li-role"></span></li>';
       }
       return '<li><span class="li-org">' + esc(l.org) + "</span>" +
-        '<span class="li-name">' + esc(l.name) + (l.position ? " <small>" + esc(l.position) + "</small>" : "") + "</span>" +
+        '<span class="li-name">' + esc(honor(l.name, l.honorific)) + (l.position ? " <small>" + esc(l.position) + "</small>" : "") + "</span>" +
         '<span class="li-role">' + esc(l.role) + "</span></li>";
     });
     rows.push('<li class="is-open"><span class="li-org">그 밖의 기관</span><span class="li-name">자원해 주세요</span><span class="li-role"></span></li>');

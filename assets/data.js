@@ -12,6 +12,15 @@
  * - 모르는 항목은 비워 두거나 지우면 됩니다.
  */
 window.MYSTER = {
+  /* 호칭: 이름 뒤에 붙는 호칭입니다. 여기 없는 분은 '선생님'으로 표시됩니다.
+   * 한 항목에서만 다르게 쓰려면 그 항목에 honorific: "박사님" 처럼 적어 주세요. */
+  honorifics: {
+    "임동석": "교수님",
+    "이우인": "교수님",
+    "배균섭": "교수님",
+    "한성필": "교수님",
+  },
+
   /* 프로그램·세미나 제안을 받는 연락처 */
   contact: {
     name: "강주형",
@@ -136,7 +145,7 @@ window.MYSTER = {
       time: "16:00",
       venue: "서울대학교",
       venueNote: "세부 장소는 추후 안내합니다",
-      host: "이우인 교수 연구실",
+      host: "이우인 교수님 연구실",
       /* 확정 전 프로그램. 확정되면 tentative 를 지우고, 모임이 끝나면 talks 로 옮겨 주세요. */
       program: [
         { speaker: "지수경", affiliation: "서울대", title: "Simcyp을 활용한 escitalopram PK modeling", tentative: true },
@@ -161,17 +170,19 @@ window.MYSTER = {
     {
       date: "2026-11-30",
       time: "16:00",
-      speaker: "이재용 박사",
+      speaker: "이재용",
+      honorific: "박사님",
       affiliation: "Immunome, USA",
-      host: "서울대 이우인 교수 연구실",
+      host: "서울대 이우인 교수님 연구실",
       title: "",
     },
     {
       date: "2026-12-07",
       time: "16:00",
-      speaker: "장성훈 박사",
+      speaker: "장성훈",
+      honorific: "박사님",
       affiliation: "국가임상시험지원재단 단장",
-      host: "서울대 이우인 교수 연구실",
+      host: "서울대 이우인 교수님 연구실",
       title: "",
     },
   ],
