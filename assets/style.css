@@ -616,6 +616,7 @@ code {
 .li-org { font-weight: 700; }
 .li-name { font-weight: 800; }
 .li-name small { margin-left: .4em; font-size: 14px; font-weight: 500; }
+.li-name .li-dept { display: block; margin: 2px 0 0; }
 .li-role { font-size: 15px; }
 .liaisons .is-open .li-name { display: flex; align-items: center; gap: 10px; font-weight: 500; }
 .liaisons .is-open .li-name::before {

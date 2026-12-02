@@ -24,7 +24,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wdth,wght@75..100,400..700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
-  <link rel="stylesheet" href="assets/style.css">
+  <!-- style.css, main.js 를 고치면 ?v= 값을 바꿔 주세요. 그래야 방문자 브라우저가 옛 파일을 쓰지 않습니다. -->
+  <link rel="stylesheet" href="assets/style.css?v=20261202b">
 </head>
 <body>
 
@@ -173,7 +174,7 @@
 
 <noscript><p class="noscript">일정과 기록을 보려면 JavaScript를 켜 주세요. 원본 데이터는 <a href="https://github.com/pipetcpt/myster/blob/master/assets/data.js">GitHub</a>에 있습니다.</p></noscript>
 
-<script src="assets/data.js"></script>
-<script src="assets/main.js"></script>
+<!-- assets/data.js 는 main.js 가 매번 새로 불러옵니다 -->
+<script src="assets/main.js?v=20261202b"></script>
 </body>
 </html>

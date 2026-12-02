@@ -33,6 +33,10 @@ PK-PD를 연구하는 젊은 과학자들의 학문적 교류와 연구 활성�
 
 요일은 날짜에서 자동 계산되고, 날짜가 지나면 '예정' 목록에서 '지난' 목록으로 자동으로 옮겨집니다.
 
+`data.js`는 방문할 때마다 새로 불러오므로, 고치고 배포하면 바로 반영됩니다.
+`assets/style.css`나 `assets/main.js`를 고쳤다면 `index.html`에서 두 파일 주소 끝의 `?v=` 값(예: `?v=20261202`)을 새 날짜로 바꿔 주세요.
+바꾸지 않으면 방문자 브라우저가 최대 10분 정도 옛 파일을 계속 쓸 수 있습니다.
+
 GitHub 웹에서 바로 고칠 수도 있습니다: [data.js 편집하기](https://github.com/pipetcpt/myster/edit/master/assets/data.js)
 (권한이 없으면 자동으로 fork 후 Pull Request가 만들어집니다.)
 
