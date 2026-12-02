@@ -23,8 +23,10 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function pad(n) {
-    return (n < 10 ? "0" : "") + n;
+  /* 회차: 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th, 21st */
+  function ordinal(n) {
+    var t = n % 100, s = t >= 11 && t <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+    return n + '<span class="ord">' + s + "</span>";
   }
   function short(s) {
     var d = parse(s);
@@ -162,7 +164,7 @@
       return (
         '<article class="meet' + (i === 0 ? " is-next" : "") + '" style="' + fadeStyle(m) + '">' +
           '<div class="meet-when">' +
-            '<span class="no">' + pad(m.no) + "</span>" +
+            '<span class="no">' + ordinal(m.no) + "</span>" +
             '<time class="meet-date" datetime="' + iso(m.date, m.time) + '">' + short(m.date) +
               '<span class="wd">' + weekday(m.date) + "</span></time>" +
             '<p class="muted">' + long(m.date) + " " + clock(m.time) + "</p>" +
@@ -195,7 +197,7 @@
               return '<li style="' + fadeStyle(m) + '">' +
                 '<time class="later-date" datetime="' + iso(m.date, m.time) + '">' + short(m.date) +
                   '<span class="wd">' + weekday(m.date) + "</span></time>" +
-                '<span class="later-meta">' + m.no + "차" +
+                '<span class="later-meta">' + ordinal(m.no) +
                   (m.time && m.time !== "16:00" ? ", " + clock(m.time) : "") +
                   (m.venue ? ", " + esc(m.venue) : "") + "</span>" +
               "</li>";
@@ -286,7 +288,7 @@
       return (
         '<li class="arc" id="m-' + m.no + '" value="' + m.no + '">' +
           '<div class="arc-head">' +
-            '<span class="no">' + pad(m.no) + "</span>" +
+            '<span class="no">' + ordinal(m.no) + "</span>" +
             "<div>" +
               '<time class="arc-date" datetime="' + iso(m.date, m.time) + '">' + long(m.date, true) + "</time>" +
               '<p class="muted">' + esc(m.venue) + (m.online ? " + Zoom" : "") + "</p>" +

@@ -314,7 +314,9 @@ h3 { margin: 0; }
   font-variation-settings: "wdth" 75;
   line-height: 1;
   color: var(--blue);
+  white-space: nowrap; /* 모바일에서 1과 0 사이가 끊기지 않게 */
 }
+.ord { margin-left: .06em; font-size: .62em; letter-spacing: .01em; }
 
 .wd {
   margin-left: .35em;
@@ -562,8 +564,8 @@ code {
   scroll-margin-top: 24px;
 }
 .arc:target { background: linear-gradient(var(--sun-soft), var(--sun-soft)) no-repeat 0 0 / 100% 100%; }
-.arc-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 12px; }
-.arc .no { font-size: 40px; }
+.arc-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 12px; }
+.arc .no { font-size: 36px; }
 .arc-date { display: block; margin-bottom: 4px; font-weight: 800; }
 .arc-media { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .arc-media a { display: block; border-radius: 6px; }
@@ -647,6 +649,8 @@ code {
 /* ------------------------------------------------------------ 좁은 화면 */
 
 @media (max-width: 860px) {
+  .arc-head { grid-template-columns: 60px minmax(0, 1fr); gap: 0 10px; }
+  .arc .no { font-size: 30px; }
   .hero { min-height: 0; }
   .hero-disk { display: none; }
   .nav ul { gap: 4px 18px; }
