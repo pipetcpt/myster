@@ -201,5 +201,5 @@ window.MYSTER = {
   ],
 
   /* 참여 기관 */
-  institutions: ["가톨릭대", "서울대", "서울아산병원", "울산대", "연세대", "Qfitter"],
+  institutions: ["가톨릭대", "서울대", "서울아산병원", "울산대", "연세대", "AIMS\u00a0BioScience (Q-fitter)"],
 };
